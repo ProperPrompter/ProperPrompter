@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  name         String?
+  email        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Video {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  category    String?
+  views       Int      @default(0)
+  likes       Int      @default(0)
+  thumbnail   String?
+  videoUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  features    VideoCharacter[]
+}
+
+model Character {
+  id          Int      @id @default(autoincrement())
+  name        String
+  type        String   @default("human")
+  genre       String?
+  description String?
+  appearances Int      @default(0)
+  totalViews  Int      @default(0)
+  imageUrl    String?
+  icon        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  features    VideoCharacter[]
+  rFeatures   ReactionCharacter[]
+}
+
+model Reaction {
+  id        Int      @id @default(autoincrement())
+  label     String
+  emotion   String?
+  imageUrl  String?
+  gifUrl    String?
+  tags      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  features  ReactionCharacter[]
+}
+
+model Sponsored {
+  id          Int      @id @default(autoincrement())
+  brand       String
+  title       String
+  description String?
+  tweetUrl    String?
+  likes       Int      @default(0)
+  retweets    Int      @default(0)
+  replies     Int      @default(0)
+  imageUrl    String?
+  impressions Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model VideoCharacter {
+  id          Int      @id @default(autoincrement())
+  videoId     Int
+  characterId Int
+  variant     String?
+  position    Int?
+
+  video     Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  character Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, characterId, variant])
+}
+
+model ReactionCharacter {
+  id          Int      @id @default(autoincrement())
+  reactionId  Int
+  characterId Int
+
+  reaction  Reaction  @relation(fields: [reactionId], references: [id], onDelete: Cascade)
+  character Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@unique([reactionId, characterId])
+}

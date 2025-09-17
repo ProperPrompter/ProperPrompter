@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# builds & caches
+.next/
+.turbo/
+dist/
+out/
+.vercel/
+
+# env (secrets)
+.env
+.env.local
+.env.*.backup*
+.env*.before-*
+
+# logs & zips
+*.log
+*.zip
+
+# local uploads (Cloudinary is source of truth)
+public/uploads/
+
+# prisma local dbs (if any)
+prisma/dev.db
+prisma/*.db-journal

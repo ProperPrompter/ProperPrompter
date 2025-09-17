@@ -1,0 +1,658 @@
+/* Column wrapper for sidebar + masonry under it */
+.col3-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;              /* same vertical gap as cards */
+}
+/* Sidebar stays sticky but no extra top spacing */
+.col3-stack .sidebar { margin-top: 0; position: sticky; top: 8px; }
+/* Tighten top alignment in masonry with sidebar */
+.page-grid3 { margin-top: 0; }
+.masonry-col:first-child,
+.masonry-col:nth-child(2),
+.masonry-col:nth-child(3) { margin-top: 0; }
+
+/* Ensure first card in each column sits flush to the top of its column */
+.masonry-col > .card:first-child { margin-top: 0; }
+/* 3-col page grid with sidebar in col 3 */
+.page-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* Masonry columns (one per grid column) */
+.masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* vertical gap equals horizontal */
+}
+
+/* Card and media — no crop, keep full image */
+.card.media { border: 1px solid var(--border); border-radius: 12px; background: #0f1013; overflow: hidden; }
+.card.media img,
+.card.media video { width: 100%; height: auto !important; display: block; object-fit: contain !important; }
+
+/* Sidebar: sticky in top-right */
+.sidebar { position: sticky; top: 8px; border: 1px solid var(--border); border-radius: 12px; background: #101013; padding: 10px; }
+
+/* Overlay download stays bottom-right */
+.gif-card .gif-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: opacity 140ms ease; }
+.gif-card:hover .gif-overlay, .gif-card:focus-within .gif-overlay { opacity: 1; }
+.dl-btn { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; display: inline-grid; place-items: center; color: #fff; background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.dl-btn:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }
+/* Backfill grid holes so row 1 col 1/2 are filled even with sidebar in col 3 */
+.page-grid3 { grid-auto-flow: dense; }
+
+/* Neutralize global .card img height:140px for media pages */
+.page-grid3 .card img { height: auto !important; }
+
+/* Fluid media: show full image/video (no crop) */
+.card.media img,
+.card.media video {
+  width: 100%;
+  height: auto !important;
+  display: block;
+  object-fit: contain !important; /* keep entire image visible */
+}
+
+/* (Keep overlay button bottom-right as before) */
+/* === 3-column page grid used by GIFs & Videos === */
+.page-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* Sidebar occupies top of column 3; cards flow under it */
+.sidebar { border: 1px solid var(--border); border-radius: 12px; background: #101013; padding: 10px; position: sticky; top: 8px; }
+
+/* Cards (each item is one grid cell) */
+.cards-flow { display: contents; } /* allow child cards to be placed as direct grid items */
+.card.media { overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: #0f1013; }
+
+/* Fluid media (image/video) — fill width, keep native aspect */
+.media-fluid { width: 100%; height: auto; display: block; object-fit: cover; }
+
+/* If any old .square rule remains, neutralize it inside these pages */
+.media .square { width: 100%; height: auto !important; aspect-ratio: auto !important; }
+
+/* Download overlay (kept from earlier) — bottom-right stays */
+.gif-card .gif-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: opacity 140ms ease; }
+.gif-card:hover .gif-overlay, .gif-card:focus-within .gif-overlay { opacity: 1; }
+.dl-btn { position: absolute; right: 10px; bottom: 10px; display: inline-grid; place-items: center; width: 40px; height: 40px; background: transparent; border: 0; border-radius: 8px; color: #fff; cursor: pointer; }
+.dl-btn:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }
+
+:root {
+  --bg: #0b0b0c; --fg: #fafafa; --muted: #9aa0a6; --accent: #e2e8f0; --brand: #ffffff; --border: #232327;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji; }
+a { color: var(--fg); text-decoration: none; }
+.container { max-width: 1024px; margin: 0 auto; padding: 16px; }
+.site-header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(11,11,12,0.8); backdrop-filter: blur(8px); }
+.nav { display: flex; align-items: center; gap: 16px; }
+.nav nav { display: flex; gap: 12px; margin-left: auto; }
+.brand { font-weight: 700; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.admin-link { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; }
+.site-footer { margin-top: 80px; border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); }
+.hero { padding: 40px 0; display: grid; gap: 8px; }
+.hero h1 { margin: 0; font-size: 36px; }
+.hero p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #111114; }
+.card img { width: 100%; height: 140px; object-fit: cover; background: #19191d; }
+.card .pad { padding: 12px; }
+.card h3 { margin: 0 0 6px 0; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.form { display: grid; gap: 10px; max-width: 520px; }
+.input, .select, .textarea, .button { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #111114; color: var(--fg); }
+.textarea { min-height: 100px; resize: vertical; }
+.row { display: flex; gap: 10px; }
+.button { cursor: pointer; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; color: var(--muted); border: 1px solid var(--border); }
+.flex { display: flex; align-items: center; gap: 10px; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; font-size: 14px; }
+
+/* Admin tabs */
+.tabs { margin-top: 16px; }
+.tablist { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tab {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: #101013;
+  color: var(--fg);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: #15161a; font-weight: 600; }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabpanel { padding-top: 8px; }
+
+/* Admin polish */
+.badge.success { border-color: #2e7d32; color: #c8e6c9; }
+.badge.error { border-color: #b71c1c; color: #ffcdd2; }
+.button[disabled] { opacity: 0.6; cursor: not-allowed; }
+td a { word-break: break-all; }
+.preview { margin-top: 6px; display: inline-block; }
+.preview img, .preview video { max-width: 140px; max-height: 100px; display: block; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Tweet lite fallback */
+.tweet-lite { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #0f1013; margin-top: 10px; }
+.tweet-lite .meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.tweet-lite .meta img { width: 24px; height: 24px; border-radius: 9999px; }
+.tweet-lite .text { white-space: pre-wrap; }
+.tweet-lite .stats { margin-top: 8px; color: var(--muted); font-size: 12px; display: flex; gap: 10px; }
+
+/* Public sponsored helpers */
+.muted { color: var(--muted); }
+.tweet-embed { margin-top: 10px; overflow: hidden; border-radius: 12px; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: grid; place-items: center; z-index: 50;
+}
+.modal {
+  width: min(92vw, 640px);
+  max-height: 90vh; overflow: auto;
+  background: #0f1013; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.modal-close { float: right; margin-bottom: 8px; }
+.card .pad > h3 { margin-bottom: 6px; }
+.card .pad > p + .badge { margin-top: 6px; }
+
+/* --- Tweet modal sizing tuned for 1920×1080 --- */
+.modal.tweet-modal {
+  position: relative;
+  width: min(92vw, 680px);
+  max-height: 92vh;         /* a bit taller window */
+  overflow: auto;           /* allow inner scroll when content is taller */
+  -webkit-overflow-scrolling: touch; /* smooth on trackpads/mobile */
+  background: #0f1013;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 16px 20px 16px;
+}
+@media (max-height: 820px) {
+  .modal.tweet-modal { max-height: 96vh; }
+}
+
+/* Close icon */
+.modal-x {
+  position: absolute; top: 8px; right: 8px;
+  width: 32px; height: 32px; line-height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #17181d;
+  color: var(--fg);
+  font-size: 22px;
+  text-align: center;
+  cursor: pointer;
+}
+.modal-x:hover { filter: brightness(1.08); }
+
+/* Embed layout */
+.tweet-embed-shell { max-width: 600px; margin: 18px auto 6px auto; }
+.tweet-embed-wrapper {
+  position: relative;
+  min-height: 220px;
+  display: grid; place-items: center;
+}
+.tweet-embed-wrapper .tweet-box { width: 560px; margin: 0 auto; }
+@media (max-width: 640px) {
+  .tweet-embed-wrapper .tweet-box { width: 94vw; }
+}
+
+/* Loader */
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--fg);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
+
+/* Square image helpers for characters */
+.square { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.char-type { font-size: 12px; color: var(--muted); }
+
+/* Video modal and clickable cards */
+.card.clickable { cursor: pointer; transition: filter 120ms ease; }
+.card.clickable:hover { filter: brightness(1.03); }
+
+.modal.video-modal {
+  width: min(92vw, 980px);
+  max-height: 92vh;
+  overflow: auto;                 /* allow inner scroll for tall videos */
+  -webkit-overflow-scrolling: touch;
+}
+
+.video-embed-shell { margin: 8px auto; max-width: 960px; }
+.iframe-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0b0c;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.iframe-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Video details two-column layout */
+.video-detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.video-left { min-width: 0; }
+.video-right { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #101013; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.feature-card { text-align: center; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #0f1013; }
+.feature-card img { width: 72px; height: 72px; border-radius: 9999px; object-fit: cover; display: block; margin: 0 auto 6px auto; }
+.avatar-fallback { width: 72px; height: 72px; border-radius: 9999px; display: grid; place-items: center; border: 1px solid var(--border); margin: 0 auto 6px; font-weight: 600; }
+.feature-name { font-size: 14px; }
+.feature-variant { font-size: 12px; color: var(--muted); }
+@media (max-width: 980px) { .video-detail-grid { grid-template-columns: 1fr; } }
+
+/* Make columns stretch to same height */
+.video-detail-grid { align-items: stretch; }
+
+/* Left panel: border + black letterbox + centered content */
+.video-left {
+  display: grid;
+  align-content: center;          /* center the 16:9 box vertically */
+  background: #000;               /* letterbox */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Keep iframe wrapper as-is; just ensure it doesn't overflow */
+.video-left .iframe-wrap { max-width: 100%; }
+
+/* Filters */
+.filters { display: grid; gap: 10px; margin: 10px 0 16px 0; }
+.filters-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 13px; }
+.pill[aria-pressed="true"] { background: #15161a; font-weight: 600; }
+.filters .input { max-width: 360px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; }
+.chip .x { cursor: pointer; font-weight: 700; opacity: .8; }
+.result-count { color: var(--muted); font-size: 12px; }
+
+/* Layout for videos page */
+.videos-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+.videos-layout.collapsed { grid-template-columns: 56px 1fr; }
+
+/* Sidebar shell */
+.sidebar { border: 1px solid var(--border); border-radius: 12px; background: #101013; padding: 10px; position: relative; }
+.sidebar .toggle { position: absolute; top: 8px; right: 8px; border: 1px solid var(--border); background: #17181d; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+.sidebar h4 { margin: 8px 0 6px 0; }
+
+/* Stronger active states for pills and chips on dark bg */
+.pill { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 13px; }
+.pill[aria-pressed="true"] { background: #1b1f26; border-color: #e5e7eb; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; background: #111315; }
+.chip .x { cursor: pointer; font-weight: 700; opacity: .9; }
+.chip.is-active { background: #1b1f26; border-color: #e5e7eb; color: #fff; }
+
+/* Character tiles */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.char-tile { text-align: center; border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: #0f1013; cursor: pointer; user-select: none; }
+.char-tile img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; display: block; margin: 0 auto 6px; }
+.char-tile .name { font-size: 12px; line-height: 1.1; }
+.char-tile .type { font-size: 11px; color: var(--muted); }
+.char-tile.is-selected { outline: 2px solid #e5e7eb; border-color: #e5e7eb; }
+
+/* Active filter row */
+.active-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 6px 0; }
+.active-filters .label { color: var(--muted); font-size: 12px; margin-right: 2px; }
+.clear-link { margin-left: 4px; font-size: 12px; color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; cursor: pointer; background:#15161a; }
+
+/* Keep existing filter helpers (search input width, etc.) */
+.filters .input { max-width: 100%; }
+
+
+/* Overrides: smaller filter toggle and normal outlines */
+/* Make the Filters/X button smaller */
+.icon-btn { width: 24px; height: 24px; border-radius: 6px; }
+/* On press, keep outline as normal border (not white) */
+.icon-btn[aria-pressed="true"] { outline: 1px solid var(--border); }
+/* Selected genre pill should not have white outline; use normal border */
+.pill[aria-pressed="true"] { border-color: var(--border); box-shadow: none; }
+/* Smaller square filter button */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #17181d;
+  color: #fff;   /* white icon */
+  cursor: pointer;
+}
+.icon-btn:hover { filter: brightness(1.08); }
+/* Do not change outline/appearance on press */
+.icon-btn[aria-pressed="true"] { outline: none; }
+/* Optional: tighter spacing for the top actions row */
+.videos-actions { margin: 6px 0 10px; }
+/* Top action bar for the filters toggle */
+.videos-actions { display: flex; justify-content: flex-end; margin: 8px 0 12px; }
+.icon-btn {
+  width: 40px; height: 40px;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #17181d;
+  color: #fff;         /* white icon */
+  cursor: pointer;
+}
+.icon-btn:hover { filter: brightness(1.08); }
+.icon-btn[aria-pressed="true"] { outline: 2px solid #e5e7eb; }
+
+/* Right-side layout for videos page */
+.videos-layout.right { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+.videos-layout.right.collapsed { grid-template-columns: 1fr; }
+
+/* Sidebar shell (unchanged, but remove internal chevron usage) */
+.sidebar { border: 1px solid var(--border); border-radius: 12px; background: #101013; padding: 10px; position: relative; }
+.sidebar .toggle { display: none; } /* hide old chevron */
+
+/* Responsive: stack on small screens */
+@media (max-width: 980px) {
+  .videos-layout.right { grid-template-columns: 1fr; }
+}
+
+/* Final overrides: ensure Filters/X button and selected genre use normal border and compact sizing */
+.videos-actions .icon-btn { width: 32px !important; height: 32px !important; border-radius: 8px !important; padding: 0 !important; line-height: 0 !important; }
+.videos-actions .icon-btn[aria-pressed="true"] { outline: 0 !important; }
+.videos-actions .icon-btn svg { width: 16px !important; height: 16px !important; }
+.sidebar .pill[aria-pressed="true"], .filters .pill[aria-pressed="true"] { border-color: var(--border) !important; box-shadow: none !important; color: inherit !important; }
+
+/* Darker backdrop only when the video modal is open */
+.modal-backdrop:has(.video-modal) {
+  background: rgba(0,0,0,0.9);
+}
+
+/* === 3-column page grid used by videos & reactions === */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.page-grid.without-sidebar .cards { grid-column: 1 / span 3; }
+.page-grid.with-sidebar  .cards { grid-column: 1 / span 2; }
+.page-grid.with-sidebar  .sidebar { grid-column: 3 / span 1; }
+
+/* Cards grid inside the cards area */
+.cards-grid { display: grid; gap: 16px; }
+.page-grid.without-sidebar .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-grid.with-sidebar  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Ensure square media fully fills its card (override generic .card img height) */
+.card .square { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; height: auto !important; }
+
+/* Reactions: overlay & download button positioning */
+.gif-card { position: relative; overflow: hidden; }
+.gif-card .media-wrap { position: relative; }
+.gif-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5);
+  opacity: 0; transition: opacity 140ms ease;
+}
+.gif-card:hover .gif-overlay,
+.gif-card:focus-within .gif-overlay { opacity: 1; }
+
+.dl-btn {
+  position: absolute; right: 10px; bottom: 10px; /* bottom-right */
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px;
+  background: transparent; border: 0; border-radius: 8px;
+  color: #fff; cursor: pointer;
+}
+.dl-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.dl-btn:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }
+
+/* Keep the smaller 32x32 Filters button (already defined) */
+
+/* GIF card overlay + download control */
+.gif-card { position: relative; overflow: hidden; }
+.gif-card .media-wrap { position: relative; }
+.gif-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: grid; place-items: center;
+  opacity: 0; transition: opacity 140ms ease;
+}
+.gif-card:hover .gif-overlay,
+.gif-card:focus-within .gif-overlay { opacity: 1; }
+
+.dl-btn {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px;
+  background: transparent;   /* transparent as requested */
+  border: 0; border-radius: 8px;
+  color: #fff;               /* white icon */
+  cursor: pointer;
+}
+.dl-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.dl-btn:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }
+
+
+/* === Final sticky header/sidebars overrides (keep last) === */
+:root { --header-h: 64px; }
+.site-header { z-index: 100 !important; }
+.sidebar { position: sticky !important; top: calc(var(--header-h) + 8px) !important; z-index: 60 !important; }
+
+/* Sticky filter bar that sits below the header */
+.filterbar {
+  position: sticky;
+  top: calc(var(--header-h) + 8px); /* stay below header */
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 8px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #101013;
+}
+
+/* Left side (label + chips) packs inline; hides when collapsed */
+.filterbar .left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filterbar .label { color: var(--muted); font-size: 12px; margin-right: 2px; }
+
+/* Right side toggle stays visible even when collapsed */
+.filterbar .right { display: flex; align-items: center; gap: 8px; }
+
+/* Collapsed state: hide chips + label + clear link, keep only the button */
+.filterbar.collapsed .left,
+.filterbar.collapsed .clear-link { display: none; }
+
+/* Reuse existing icon-btn; tighten spacing here */
+.filterbar .icon-btn { width: 32px; height: 32px; border-radius: 8px; color: #fff; }
+
+/* === Sticky filter bar + toggle with sidebar offset (final overrides) === */
+:root {
+  --header-h: 64px;            /* adjust if header height changes */
+  --filterbar-h: 0px;          /* JS sets when bar is visible */
+}
+
+/* Keep header on top */
+.site-header { z-index: 100 !important; }
+
+/* Sidebar must sit below header + filterbar; JS updates --filterbar-h */
+.sidebar {
+  position: sticky !important;
+  top: calc(var(--header-h) + var(--filterbar-h) + 8px) !important;
+  z-index: 60 !important;
+}
+
+/* Sticky filter bar (expanded) */
+.filterbar {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 70;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 8px 10px; margin: 8px 0 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: #101013;
+}
+.filterbar .left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filterbar .label { color: var(--muted); font-size: 12px; margin-right: 2px; }
+.filterbar .right { display: flex; align-items: center; gap: 8px; }
+
+/* Tiny sticky toggle shown when bar is collapsed (no background) */
+.filter-toggle {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 70;
+  display: flex; justify-content: flex-end;
+  padding: 8px 0; margin: 8px 0 12px;
+}
+.filter-toggle .icon-btn { width: 32px; height: 32px; border-radius: 8px; color: #fff; }
+
+/* === Final gap/offset overrides for filter bar and sidebar === */
+:root{
+  --header-h: 64px;           /* already used */
+  --filterbar-h: 0px;         /* set by JS on mount */
+  --filterbar-gap: 16px;      /* visual space between bar and panel */
+}
+
+/* Sticky bar stays below header */
+.filterbar{
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 70;
+  margin-bottom: 0;           /* spacing is controlled via --filterbar-gap */
+}
+
+/* Sidebar starts below header + bar + desired gap */
+.sidebar{
+  position: sticky;
+  top: calc(var(--header-h) + var(--filterbar-h) + var(--filterbar-gap)) !important;
+  z-index: 60;
+}
+
+/* === Constant 16px gap via margin; sidebar sticky excludes gap === */
+:root{
+  --header-h: 64px;          /* header height */
+  --filterbar-h: 0px;        /* set by JS */
+  --filterbar-gap: 16px;     /* exact same as card gap */
+}
+
+/* Sticky filter bar (no bottom margin; gap is handled by the panel margin) */
+.filterbar{
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 70;
+  margin-bottom: 0 !important;
+}
+
+/* Panel: keep a fixed margin-top = gap (works at scroll top), and sticky offset excludes the gap */
+.col3-stack .sidebar{
+  margin-top: var(--filterbar-gap) !important;
+  position: sticky;
+  top: calc(var(--header-h) + var(--filterbar-h)) !important; /* no gap here */
+  z-index: 60;
+}
+
+/* Remove border/outline from the X button in the panel */
+.col3-stack .sidebar .icon-btn{
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.col3-stack .sidebar .icon-btn:focus,
+.col3-stack .sidebar .icon-btn:focus-visible{
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* === Final: constant 16px gap + wipe X border (overrides win) === */
+:root{
+  --header-h: 64px;      /* header height */
+  --filterbar-h: 0px;    /* measured in JS */
+  --filterbar-gap: 16px; /* same as card gap */
+}
+
+/* Filter bar: keep a real bottom margin so BOTH panel and GIF columns get the gap at page top */
+.filterbar{
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 70;
+  margin-bottom: var(--filterbar-gap) !important;
+}
+
+/* Column-3 stack: panel sits directly below bar with the SAME gap while scrolling.
+   (Sticky top adds bar height + gap; we don't need extra margin on the panel.) */
+.col3-stack .sidebar{
+  margin-top: 0 !important;
+  position: sticky;
+  top: calc(var(--header-h) + var(--filterbar-h) + var(--filterbar-gap)) !important;
+  z-index: 60;
+}
+
+/* Kill the white border (and any focus ring/box-shadow) on the panel's X button */
+.col3-stack .sidebar .icon-btn,
+.col3-stack .sidebar .icon-btn:hover,
+.col3-stack .sidebar .icon-btn:focus,
+.col3-stack .sidebar .icon-btn:focus-visible,
+.col3-stack .sidebar .icon-btn:active{
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Also remove border/outline from the X button in the filter bar itself */
+.filterbar .icon-btn,
+.filterbar .icon-btn:hover,
+.filterbar .icon-btn:focus,
+.filterbar .icon-btn:focus-visible,
+.filterbar .icon-btn:active{
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Spacer that stays in normal flow to ensure constant gap for columns and panel */
+.filterbar-spacer { height: var(--filterbar-gap); }
+
+/* Final overrides: use spacer for the gap; sidebar sticky excludes gap */
+.filterbar { margin-bottom: 0 !important; }
+.col3-stack .sidebar { top: calc(var(--header-h) + 8px + var(--filterbar-h) + var(--filterbar-gap)) !important; }
+
+/* === Sticky header/sidebars overrides === */
+:root {
+  /* default header height (adjust if you change header padding later) */
+  --header-h: 64px;
+}
+
+/* Keep header above everything while scrolling */
+.site-header { z-index: 100; }
+
+/* Sidebars must sit below the header when sticky and above main content */
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 60;
+}
+
